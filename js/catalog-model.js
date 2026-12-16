@@ -73,8 +73,8 @@ export function buildCatalogItems(frames) {
         heroVariant: representative,
         variantCount: variants.length,
         sizeLabel: eyeSizes.length > 1 ? `${formatRange(eyeSizes)} eye` : `${eyeSizes[0]} eye`,
-        pdLabel: pds.length > 1 ? `${formatRange(pds)} PD` : `${pds[0]} PD`,
-        templeLabel: temples.length > 1 ? `${formatRange(temples)} mm temple` : `${temples[0]} mm temple`,
+        pdLabel: pds.length ? `${formatRange(pds)} PD` : 'Not listed',
+        templeLabel: temples.length ? `${formatRange(temples)} mm temple` : 'Not listed',
         summary: `${formatCount(colors.length, 'color')} across ${formatCount(eyeSizes.length, 'size')}`,
         searchText: ''
       };
@@ -124,7 +124,7 @@ export function sortCatalogItems(items, sortBy) {
       );
       break;
     case 'pd-asc':
-      sorted.sort((left, right) => left.pds[0] - right.pds[0] || left.name.localeCompare(right.name));
+      sorted.sort((left, right) => (left.pds[0] ?? Infinity) - (right.pds[0] ?? Infinity) || left.name.localeCompare(right.name));
       break;
     case 'colors-desc':
       sorted.sort((left, right) => right.colorCount - left.colorCount || left.name.localeCompare(right.name));

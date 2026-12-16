@@ -41,3 +41,8 @@ export function formatRange(values, suffix = '') {
   if (values.length === 1) return `${values[0]}${suffix}`;
   return `${values[0]}-${values[values.length - 1]}${suffix}`;
 }
+
+// Unknown measurements are displayed without a unit.
+export function formatMeasurement(value, suffix = '') {
+  return value === null || value === undefined ? 'Not listed' : `${value}${suffix}`;
+}

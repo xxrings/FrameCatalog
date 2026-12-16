@@ -40,6 +40,13 @@ function inferType(frame, materials) {
   return 'Standard';
 }
 
+// Physical measurements must be positive; blank, null and legacy zero mean unknown.
+function normalizeMeasurement(value) {
+  if (value === null || value === undefined || String(value).trim() === '') return null;
+  const number = Number(value);
+  return Number.isFinite(number) && number > 0 ? number : null;
+}
+
 function normalizeFrame(frame) {
   const frameName = normalizeName(frame.FrameName);
   const material1 = normalizeName(frame.Material1 || frame.Material);
@@ -60,10 +67,10 @@ function normalizeFrame(frame) {
     Color: color,
     ColorTags: [...new Set(colorTags)],
     EyeSize: Number(frame.EyeSize),
-    DBL: Number(frame.DBL),
-    B: Number(frame.B),
-    Temple: Number(frame.Temple),
-    FramePD: Number(frame.FramePD),
+    DBL: normalizeMeasurement(frame.DBL),
+    B: normalizeMeasurement(frame.B),
+    Temple: normalizeMeasurement(frame.Temple),
+    FramePD: normalizeMeasurement(frame.FramePD),
     BackOrdered: Boolean(frame.BackOrdered),
     HeroImage: normalizeName(frame.HeroImage) || 'coming-soon.jpg',
     Images: Array.isArray(frame.Images) ? frame.Images.map(normalizeName).filter(Boolean) : [],

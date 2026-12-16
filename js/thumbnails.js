@@ -96,8 +96,8 @@ export function renderThumbnails(items, totalCount, state) {
     summaryText.textContent = item.summary;
 
     renderFact(facts, 'Eye sizes', formatList(item.eyeSizes.map(String), 4));
-    renderFact(facts, 'Frame PD', formatList(item.pds.map(String), 4));
-    renderFact(facts, 'Temple', formatList(item.temples.map(value => `${value} mm`), 3));
+    renderFact(facts, 'Frame PD', item.pds.length ? formatList(item.pds.map(String), 4) : 'Not listed');
+    renderFact(facts, 'Temple', item.temples.length ? formatList(item.temples.map(value => `${value} mm`), 3) : 'Not listed');
 
     item.types
       .filter(type => type !== 'Standard')

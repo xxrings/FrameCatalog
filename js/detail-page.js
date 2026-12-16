@@ -1,6 +1,6 @@
 import { fetchFramesData, getImagePath } from './data-loader.js';
 import { buildCatalogItems } from './catalog-model.js';
-import { getQueryParam, getById, clearChildren, formatList, formatRange } from './utils.js';
+import { getQueryParam, getById, clearChildren, formatList, formatRange, formatMeasurement } from './utils.js';
 
 const state = {
   item: null,
@@ -38,7 +38,7 @@ function renderOverview(item) {
     <article class="overview-card">
       <p class="overview-card__label">Frame PD</p>
       <p class="overview-card__value">${formatRange(item.pds)}</p>
-      <p class="overview-card__detail">Temple lengths ${formatList(item.temples.map(String), 3)}</p>
+      <p class="overview-card__detail">Temple lengths ${item.temples.length ? formatList(item.temples.map(String), 3) : 'Not listed'}</p>
     </article>
   `;
 }
@@ -126,10 +126,10 @@ function renderGallery() {
           <li><strong>Status:</strong> ${variant.BackOrdered ? 'Back ordered' : 'Available'}</li>
           <li><strong>Color:</strong> ${variant.Color}</li>
           <li><strong>Eye size:</strong> ${variant.EyeSize}</li>
-          <li><strong>B measurement:</strong> ${variant.B}</li>
-          <li><strong>DBL:</strong> ${variant.DBL}</li>
-          <li><strong>Frame PD:</strong> ${variant.FramePD}</li>
-          <li><strong>Temple:</strong> ${variant.Temple} mm</li>
+          <li><strong>B measurement:</strong> ${formatMeasurement(variant.B)}</li>
+          <li><strong>DBL:</strong> ${formatMeasurement(variant.DBL)}</li>
+          <li><strong>Frame PD:</strong> ${formatMeasurement(variant.FramePD)}</li>
+          <li><strong>Temple:</strong> ${formatMeasurement(variant.Temple, ' mm')}</li>
           <li><strong>SKU:</strong> ${variant.SKU}</li>
         </ul>
       </section>
@@ -204,10 +204,10 @@ function renderTable() {
     row.innerHTML = `
       <td>${variant.Color}</td>
       <td>${variant.EyeSize}</td>
-      <td>${variant.B}</td>
-      <td>${variant.DBL}</td>
-      <td>${variant.FramePD}</td>
-      <td>${variant.Temple}</td>
+      <td>${formatMeasurement(variant.B)}</td>
+      <td>${formatMeasurement(variant.DBL)}</td>
+      <td>${formatMeasurement(variant.FramePD)}</td>
+      <td>${formatMeasurement(variant.Temple)}</td>
       <td>${variant.SKU}</td>
       <td>
         <span class="status-pill${variant.BackOrdered ? ' status-pill--warning' : ''}">
