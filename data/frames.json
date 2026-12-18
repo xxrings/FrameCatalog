@@ -6218,7 +6218,7 @@
     "Temple": 145,
     "FramePD": 68,
     "BackOrdered": false,
-    "Discontinued": false,
+    "Discontinued": true,
     "HeroImage": "AERO_3008_52_GRAPHITE_Hero.jpg",
     "Images": [],
     "safety": false,
