@@ -5718,7 +5718,7 @@
     "Temple": 140,
     "FramePD": 72,
     "BackOrdered": false,
-    "Discontinued": false,
+    "Discontinued": true,
     "HeroImage": "AERO_3003_54_BLACK_Hero.jpg",
     "Images": [],
     "safety": false,
